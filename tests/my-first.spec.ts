@@ -13,3 +13,10 @@ test('page does not contain error text', async ({ page }) => {
   // .not.toBeVisible() = assert the element is NOT visible on the page
   await expect(page.getByText('404 Page Not Found')).not.toBeVisible();
 });
+
+// POSITIVE test — checks that a link works as expected
+test('get started link works', async ({ page }) => {
+  await page.goto('https://playwright.dev/');
+  await page.getByRole('link', { name: 'Get started' }).click();
+  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+});
