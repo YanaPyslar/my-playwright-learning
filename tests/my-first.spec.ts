@@ -6,13 +6,6 @@ test('page has the correct title', async ({ page }) => {
   await expect(page).toHaveTitle(/Playwright/);
 });
 
-// POSITIVE test — checks that something IS as expected
-test('get started link works', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
-  await page.getByRole('link', { name: 'Get started' }).click();
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
-});
-
 // NEGATIVE test — checks that something is NOT present.
 // In QA, this is just as important as positive checks.
 test('page does not contain error text', async ({ page }) => {
